@@ -1,0 +1,266 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#geral-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  width: 100vw;
+}
+
+/* Estilos para o cabeçalho */
+
+#header-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: #333;
+}
+
+#header-container h1 {
+  margin: 15px;
+  font-size: 24px;
+  color: white;
+}
+
+/* Estilos para a seção de cadastro */
+
+#cadastro-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  max-width: 800px;
+  padding: 20px;
+  border: #333 solid 1px;
+  border-radius: 15px;
+  margin: 10px;
+}
+
+#cadastro-aside, #registro-aside {
+  display: flex;
+  padding: 30px;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  width: 50%;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#cadastro-aside h2, #registro-aside h2 {
+  font-size: 20px;
+  color: #007bff;
+  margin-top: 20px;
+}
+
+.cadastro-aside p , #registro-aside p {
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+}
+
+/* Estilos para o formulário de cadastro */
+
+#cadastro-form , #registro-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+#cadastro-form label, #registro-form label {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 2px;
+  align-self: flex-start;
+}
+
+#cadastro-form input,
+#cadastro-form textarea, #registro-form input {
+  padding: 10px;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 250px;
+  margin-bottom: 10px;
+}
+
+#cadastro-form button ,#registro-form button {
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 200px;
+  margin-top: 10px;
+}
+
+  
+/* Estilos para a seção de cardápio */
+#cardapio-container h2 {
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+
+.cardapio-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+
+
+/* Estilos para os cards de produtos */
+
+.cardapio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+  /*border: #333 solid 1.3px; */
+  border-radius: 15px;
+  padding: 10px;
+  width: 230px;
+  align-items: center;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cardapio-lanche {
+  border:#007bff solid 2px;
+}
+
+.cardapio-bebida {
+  border: #c67b12 solid 2px;
+}
+
+.imagem-card {
+  width: 200px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.titulo-card {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.descricao-card {
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+}
+
+.footer-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding:  10px 0;
+}
+
+.preco-card {
+  font-size: 16px;
+  color: #007bff;
+  font-weight: bold;
+  text-align: left;
+}
+
+.btn-card {
+  background-color: transparent;
+  text-decoration: none;
+  border: none;
+  font-size: 10px;
+  cursor: pointer;
+
+}
+
+/* Estilo geral da tabela */
+#tabela-vendas {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+}
+
+/* Cabeçalho */
+#tabela-vendas thead {
+  background-color: #2c3e50;
+  color: #fff;
+}
+
+#tabela-vendas th {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #34495e;
+}
+
+/* Linhas */
+#tabela-vendas td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Alternância de cores nas linhas */
+#tabela-vendas tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+#tabela-vendas tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Hover para destacar linha */
+#tabela-vendas tbody tr:hover {
+  background-color: #eaf2f8;
+  cursor: pointer;
+}
+
+/* Coluna de total em destaque */
+#tabela-vendas td:nth-child(3) {
+  font-weight: bold;
+  color: #27ae60;
+}
+
+/* Ajuste para data */
+#tabela-vendas td:nth-child(4) {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Estilos para o rodapé */
+
+#footer-container {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #333;
+  color: white;
+  width: 100%;
+  text-align: center;
+}
