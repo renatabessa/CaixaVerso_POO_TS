@@ -12,10 +12,13 @@
     </header>
 
     <aside id="cadastro-container">
-      <section id="registro-aside">
-        <h2>Cadastro de opções</h2>
-        <p>Insira no formulário as informações do novo prato:</p>
-        <form id="cadastro-form">
+      <section id="registro-aside" class="form-panel is-open">
+        <button class="form-toggle" type="button" aria-expanded="true">
+          Cadastro de Produtos
+        </button>
+        <div class="form-content">
+          <p>Insira no formulário as informações do novo prato:</p>
+          <form id="cadastro-form">
           <label for="nome">Nome do prato:</label>
           <input type="text" id="nome" name="nome" required />
 
@@ -41,28 +44,31 @@
             <option disabled selected>Selecione a categoria</option>
             <option value="lanche">Lanche</option>
             <option value="bebida">Bebida</option>
+            <option value="bebida-alcoolica">Bebida alcoolica</option>
           </select>
 
-          <!-- <label for="imagem">Imagem:</label>
+          <label for="imagem">Imagem do produto:</label>
           <input
             type="file"
             id="imagem"
             name="imagem"
             accept="image/*"
-            enctype="multipart/form-data"
-            required
-          />-->
+          />
 
-          <button id="btn_form" type="submit">Adicionar</button>
-        </form>
+            <button id="btn_form" type="submit">Adicionar Produto</button>
+          </form>
+        </div>
       </section>
-      <section id="cadastro-aside">
-        <h2>Registro de Vendas</h2>
-        <p>
+      <section id="cadastro-aside" class="form-panel">
+        <button class="form-toggle" type="button" aria-expanded="false">
+          Registro de Vendas
+        </button>
+        <div class="form-content">
+          <p>
           Registre sua venda no formulário abaixo, para manter o controle do seu
           negócio.
-        </p>
-        <form id="registro-form">
+          </p>
+          <form id="registro-form">
           <label for="produto">Produto vendido:</label>
           <select id="produto" name="produto" required>
             <option disabled selected>Selecione o produto</option>
@@ -74,9 +80,11 @@
             name="quantidade"
             placeholder="Digite a quantidade vendida..."
           />
+          
 
-          <button id="btn_registro" type="submit">Registrar Venda</button>
-        </form>
+            <button id="btn_registro" type="submit">Registrar Venda</button>
+          </form>
+        </div>
       </section>
     </aside>
 
@@ -97,6 +105,10 @@
           <!-- As vendas serão inseridas aqui -->
         </tbody>
       </table>
+      <div id="faturamento-diario" class="faturamento-container">
+        <h3>Faturamento do Dia</h3>
+        <p id="total-faturamento" class="total-faturamento">R$ 0.00</p>
+      </div>
     </main>
 
     <footer id="footer-container">
@@ -106,5 +118,6 @@
       </p>
     </footer>
     <script type="module" src="/src/main.ts"></script>
+
   </body>
 </html>

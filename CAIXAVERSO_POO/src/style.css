@@ -14,7 +14,8 @@
   align-items: center;
   justify-content: center;
   background-color: #f0f0f0;
-  width: 100vw;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 /* Estilos para o cabeçalho */
@@ -38,7 +39,7 @@
 #cadastro-container {
   display: flex;
   gap: 20px;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   width: 90%;
   max-width: 800px;
@@ -50,10 +51,10 @@
 
 #cadastro-aside, #registro-aside {
   display: flex;
-  padding: 30px;
+  padding: 20px;
   flex-direction: column;
   gap: 10px;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   background-color: #fff;
   width: 50%;
@@ -61,16 +62,42 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-#cadastro-aside h2, #registro-aside h2 {
-  font-size: 20px;
-  color: #007bff;
-  margin-top: 20px;
+.form-toggle {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d2deef;
+  border-radius: 8px;
+  background-color: #eef4ff;
+  color: #0a4ca7;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.form-toggle::after {
+  content: "+";
+  float: right;
+  font-size: 18px;
+}
+
+.form-panel.is-open .form-toggle::after {
+  content: "-";
+}
+
+.form-content {
+  display: none;
+}
+
+.form-panel.is-open .form-content {
+  display: block;
 }
 
 .cadastro-aside p , #registro-aside p {
   font-size: 14px;
   color: #555;
   text-align: center;
+  margin: 0 0 10px 0;
 }
 
 /* Estilos para o formulário de cadastro */
@@ -78,37 +105,51 @@
 #cadastro-form , #registro-form {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
   width: 100%;
 }
 
 #cadastro-form label, #registro-form label {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: bold;
-  margin-bottom: 2px;
-  align-self: flex-start;
+  margin-bottom: 4px;
+  margin-top: 8px;
 }
 
 #cadastro-form input,
-#cadastro-form textarea, #registro-form input {
-  padding: 10px;
+#cadastro-form textarea, 
+#cadastro-form select,
+#registro-form input,
+#registro-form select {
+  padding: 8px;
   width: 100%;
   border: 1px solid #ccc;
   border-radius: 5px;
-  width: 250px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+  font-size: 13px;
+}
+
+#cadastro-form textarea {
+  min-height: 14px;
+  resize: vertical;
 }
 
 #cadastro-form button ,#registro-form button {
-  padding: 8px 16px;
+  padding: 10px 20px;
   background-color: #007bff;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
-  width: 200px;
-  margin-top: 10px;
+  font-weight: bold;
+  margin-top: 15px;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+#cadastro-form button:hover ,#registro-form button:hover {
+  background-color: #0056b3;
 }
 
   
@@ -140,21 +181,32 @@
   flex-wrap: wrap;
   justify-content: center;
   margin-top: 10px;
-  /*border: #333 solid 1.3px; */
   border-radius: 15px;
   padding: 10px;
   width: 230px;
   align-items: center;
   background-color: #fff;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
 }
 
-.cardapio-lanche {
-  border:#007bff solid 2px;
+.cardapio-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
 }
 
-.cardapio-bebida {
-  border: #c67b12 solid 2px;
+.badge-categoria {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  z-index: 10;
 }
 
 .imagem-card {
@@ -174,6 +226,25 @@
   font-size: 14px;
   color: #555;
   text-align: center;
+}
+
+.taxa-card {
+  font-size: 12px;
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 5px;
+  margin: 0 -2px;
+}
+
+.taxa-card.sem-taxa {
+  color: #27ae60;
+  background-color: #d5f4e6;
+}
+
+.taxa-card.com-taxa {
+  color: #c0392b;
+  background-color: #fadbd8;
+  font-weight: bold;
 }
 
 .footer-card {
@@ -252,6 +323,34 @@
 #tabela-vendas td:nth-child(4) {
   font-size: 0.85rem;
   color: #555;
+}
+
+.imposto-info {
+  display: inline-block;
+  margin-top: 2px;
+  color: #666;
+}
+
+.faturamento-container {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border-left: 5px solid #27ae60;
+}
+
+.faturamento-container h3 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.total-faturamento {
+  font-size: 28px;
+  font-weight: bold;
+  color: #27ae60;
 }
 
 /* Estilos para o rodapé */
