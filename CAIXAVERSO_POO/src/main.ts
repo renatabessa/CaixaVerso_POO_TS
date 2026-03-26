@@ -119,15 +119,12 @@ function exibirProdutos() {
     switch (produto.categoria) {
       case "lanche":
         card.classList.add("cardapio-lanche");
-        console.log("categoria lanche encontrada");
         break;
       case "bebida":
         card.classList.add("cardapio-bebida");
-        console.log("categoria bebida encontrada");
         break;
       case "bebida-alcoolica":
         card.classList.add("cardapio-bebida-alcoolica");
-        console.log("categoria bebida alcoolica encontrada");
         break;
     }
 
@@ -155,17 +152,15 @@ function removerProduto(id: string) {
   gerenciadorProdutos.atualizarListaProdutos(); // se você tiver esse método
 }
 
+
+// ====== VENDAS=====
 const botaoRegistro = document.getElementById(
   "btn_registro",
 ) as HTMLButtonElement | null;
 
-// ====== VENDAS=====
 
-// cria um gerenciador de produtos
-
+// cria um gerenciador de vendas
 const gerenciadorVendas = new vendas();
-
-//const vendas: Venda[] = [];
 
 if (botaoRegistro) {
   botaoRegistro.addEventListener("click", (e) => {
